@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timur</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='600' text-anchor='middle' fill='%23f3f1ec'%3ET%3Ctspan fill='%23e8491d'%3E.%3C/tspan%3EN%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Student building small, useful things for the web, one project at a time.">
+  <style>
+    :root {
+      --paper: #f3f1ec; --ink: #141414; --muted: #6b6862; --line: #d9d5cc; --accent: #e8491d;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    ::selection { background: var(--ink); color: var(--paper); }
+    a { color: inherit; }
+    .wrap { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); }
+    .label { font: 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+    /* scroll progress (native scroll-driven animation; hidden where unsupported) */
+    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 20; background: var(--accent);
+      transform-origin: left; transform: scaleX(0); animation: grow linear both; animation-timeline: scroll(); }
+    @keyframes grow { to { transform: scaleX(1); } }
+
+    header { position: fixed; top: 0; inset-inline: 0; z-index: 10; background: rgb(243 241 236 / .85); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+    header.scrolled { border-color: var(--line); }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    /* Pinyon Script (SIL OFL), subset to "T.N" */
+    @font-face { font-family: Signature; src: url(fonts/signature.woff2) format("woff2"); font-display: block; }
+    .logo { font: 3rem/1 Signature, var(--serif); text-decoration: none; padding-right: .4rem; position: relative; top: 6px;
+      animation: write 1.4s .2s cubic-bezier(.6,0,.3,1) both; transition: transform .3s; }
+    .logo .dot { color: var(--accent); }
+    .logo:hover, .logo:focus-visible { transform: rotate(-4deg) scale(1.06); }
+    @keyframes write { from { clip-path: inset(-1em 100% -1em -1em); } to { clip-path: inset(-1em -1em -1em -1em); } }
+    @media (prefers-reduced-motion: reduce) { .logo { animation: none; } }
+    header nav { display: flex; gap: 1.75rem; }
+    header nav a { text-decoration: none; font-size: .9rem; color: var(--muted); transition: color .2s; }
+    header nav a:hover, header nav a:focus-visible { color: var(--ink); }
+
+    /* hero */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: flex-end; padding-bottom: 12vh; overflow: hidden; border-bottom: 1px solid var(--line); }
+    #field { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero .wrap { position: relative; width: 100%; pointer-events: none; }
+    .hero a { pointer-events: auto; }
+    h1 { font: 400 clamp(4.5rem, 16vw, 12rem)/.9 var(--serif); letter-spacing: -.04em; margin: 1.5rem 0 2rem; }
+    h1 .dot { color: var(--accent); }
+    .lede { font-size: clamp(1.15rem, 2.4vw, 1.5rem); max-width: 34rem; margin: 0; line-height: 1.45; }
+    .lede em { font: italic 1.05em var(--serif); }
+    .caret { display: inline-block; width: 1px; height: 1em; background: var(--ink); vertical-align: -0.12em; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .meta { display: flex; gap: 3rem; flex-wrap: wrap; margin-top: 3rem; }
+    .meta div { display: grid; gap: .5rem; }
+    .meta span:last-child { font-size: .95rem; }
+    .status::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2f9e44; margin-right: .5rem; vertical-align: .1em; }
+
+    /* sections */
+    section.block { padding: 7rem 0; border-bottom: 1px solid var(--line); }
+    .split { display: grid; grid-template-columns: 14rem 1fr; gap: 2rem; }
+    @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+    h2 { font: 400 clamp(2rem, 4.5vw, 3rem)/1.1 var(--serif); letter-spacing: -.02em; margin: 0 0 1.5rem; }
+    .about p { max-width: 38rem; color: #3a3835; margin: 0 0 1rem; }
+    .stack { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; padding: 0; margin: 2rem 0 0; list-style: none; font: 14px var(--mono); color: var(--muted); }
+
+    /* project rows */
+    .projects { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
+    .row { display: grid; grid-template-columns: 3rem 1fr auto 2rem; gap: 1.5rem; align-items: baseline;
+      padding: 1.75rem 0; border-bottom: 1px solid var(--line); text-decoration: none; position: relative; }
+    .row::before { content: ""; position: absolute; inset: 0 -1rem; background: var(--ink); transform: scaleY(0); transform-origin: bottom; transition: transform .35s cubic-bezier(.2,.8,.2,1); z-index: -1; }
+    .row:hover::before, .row:focus-visible::before { transform: scaleY(1); }
+    .row:hover, .row:focus-visible { color: var(--paper); }
+    .row:hover .muted, .row:focus-visible .muted { color: #a8a49c; }
+    .row h3 { font: 400 clamp(1.5rem, 3vw, 2.1rem)/1.15 var(--serif); margin: 0 0 .35rem; }
+    .row p { margin: 0; max-width: 36rem; font-size: .95rem; }
+    .muted { color: var(--muted); transition: color .2s; }
+    .arrow { font-size: 1.4rem; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+    .row:hover .arrow { transform: translateX(6px) rotate(-45deg); color: var(--accent); }
+    .projects li { position: relative; z-index: 0; }
+    @media (max-width: 600px) { .row { grid-template-columns: 2rem 1fr; } .row .label, .arrow { display: none; } }
+
+    /* contact */
+    .contact h2 { font-size: clamp(2.6rem, 8vw, 6rem); margin-bottom: 2rem; }
+    .big-link { font: 400 clamp(1.3rem, 3vw, 1.8rem) var(--serif); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: .2rem; transition: color .2s, border-color .2s; }
+    .big-link:hover, .big-link:focus-visible { color: var(--accent); border-color: var(--accent); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-block: 2rem; }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; translate: 0 24px; transition: opacity .8s, translate .8s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in { opacity: 1; translate: 0 0; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; translate: none; transition: none; }
+      .caret { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="T.N, back to top">T<span class="dot">.</span>N</a>
+      <nav aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <span class="label">Portfolio — 2026</span>
+        <h1>Timur<span class="dot">.</span></h1>
+        <p class="lede">Student and <em id="typed">self-taught developer</em><span class="caret" aria-hidden="true"></span><br>building small, useful things, one project at a time.</p>
+        <div class="meta">
+          <div><span class="label">Status</span><span class="status">Building in public</span></div>
+          <div><span class="label">Now</span><span>Study timer</span></div>
+          <div><span class="label">Stack</span><span>HTML · CSS · JS · C · C#</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block about" id="about">
+      <div class="wrap split reveal">
+        <span class="label">01 — About</span>
+        <div>
+          <h2>I learn by building things I'll actually use.</h2>
+          <p>Study tools, dashboards and experiments that run on hardware nobody expects. Each project is a little bigger than the last, and each one ships.</p>
+          <p>This page is the first of them: one hand-written file, no frameworks.</p>
+          <ul class="stack" aria-label="Languages and tools">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>C</li><li>C#</li><li>Git</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="work">
+      <div class="wrap split reveal">
+        <span class="label">02 — Selected work</span>
+        <ul class="projects">
+          <li>
+            <a class="row" href="https://github.com/jogitim8-afk/landing-page">
+              <span class="label muted">01</span>
+              <div><h3>This website</h3><p class="muted">Interactive particle field, scroll animations, zero dependencies.</p></div>
+              <span class="label muted">Web</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="https://github.com/jogitim8-afk">
+              <span class="label muted">02</span>
+              <div><h3>PSPDash</h3><p class="muted">An old PSP turned into a desk dashboard. Custom USB driver in C on the handheld, a C# app on the PC streaming clock, music, weather and to-dos.</p></div>
+              <span class="label muted">C / C#</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="https://github.com/jogitim8-afk">
+              <span class="label muted">03</span>
+              <div><h3>Study timer</h3><p class="muted">A Pomodoro timer built for real study sessions. In progress.</p></div>
+              <span class="label muted">Web</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block contact" id="contact">
+      <div class="wrap split reveal">
+        <span class="label">03 — Contact</span>
+        <div>
+          <h2>Let's build something.</h2>
+          <a class="big-link" href="https://github.com/jogitim8-afk">github.com/jogitim8-afk ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap label">
+      <span>© 2026 Timur</span>
+      <a href="https://github.com/jogitim8-afk/landing-page">Source</a>
+    </div>
+  </footer>
+
+  <script>
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mouse = { x: -9999, y: -9999 };
+
+    // header hairline once you scroll
+    const header = document.querySelector('header');
+    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+    // hero field: ink dots drift, link when close, scatter from the cursor
+    const cv = document.getElementById('field'), ctx = cv.getContext('2d');
+    let dots = [];
+    function setup() {
+      const r = devicePixelRatio || 1;
+      cv.width = cv.offsetWidth * r; cv.height = cv.offsetHeight * r;
+      ctx.setTransform(r, 0, 0, r, 0, 0);
+      const n = Math.min(100, Math.floor(cv.offsetWidth * cv.offsetHeight / 12000));
+      dots = Array.from({ length: n }, () => ({
+        x: Math.random() * cv.offsetWidth, y: Math.random() * cv.offsetHeight,
+        vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3
+      }));
+    }
+    function frame() {
+      const w = cv.offsetWidth, h = cv.offsetHeight;
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        const dx = d.x - mouse.x, dy = d.y - mouse.y, dist = Math.hypot(dx, dy);
+        if (dist < 130) { d.vx += dx / dist * .25; d.vy += dy / dist * .25; }
+        d.vx *= .97; d.vy *= .97;
+        d.vx += (Math.random() - .5) * .02; d.vy += (Math.random() - .5) * .02;
+        d.x = (d.x + d.vx + w) % w; d.y = (d.y + d.vy + h) % h;
+      }
+      ctx.lineWidth = .6;
+      // ponytail: O(n²) pair check, fine for ≤100 dots; use a grid if you raise the count a lot
+      for (let i = 0; i < dots.length; i++) {
+        const a = dots[i];
+        for (let j = i + 1; j < dots.length; j++) {
+          const b = dots[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 120) {
+            ctx.strokeStyle = `rgba(20,20,20,${(1 - d / 120) * .18})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        const near = Math.hypot(a.x - mouse.x, a.y - mouse.y) < 160;
+        ctx.fillStyle = near ? '#e8491d' : 'rgba(20,20,20,.35)';
+        ctx.beginPath(); ctx.arc(a.x, a.y, near ? 2.2 : 1.5, 0, 7); ctx.fill();
+      }
+      if (!calm) requestAnimationFrame(frame);
+    }
+    const hero = cv.parentElement;
+    hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+    addEventListener('resize', setup);
+    setup(); frame();
+
+    // typewriter
+    const roles = ['self-taught developer', 'tinkerer', 'builder'];
+    const typed = document.getElementById('typed');
+    if (!calm) {
+      let i = 0, len = roles[0].length, del = true;
+      setTimeout(function tick() {
+        const word = roles[i];
+        len += del ? -1 : 1;
+        typed.textContent = word.slice(0, len);
+        let wait = del ? 35 : 75;
+        if (!del && len === word.length) { del = true; wait = 2200; }
+        else if (del && len === 0) { del = false; i = (i + 1) % roles.length; wait = 300; }
+        setTimeout(tick, wait);
+      }, 2200);
+    }
+
+    // reveal sections on scroll
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: .15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
