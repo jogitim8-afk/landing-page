@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -117,20 +117,20 @@
     <section class="hero">
       <canvas id="field" aria-hidden="true"></canvas>
       <div class="wrap">
-        <span class="label">Portfolio â€” 2026</span>
+        <span class="label">Portfolio — 2026</span>
         <h1>Timur<span class="dot">.</span></h1>
         <p class="lede">Student and <em id="typed">self-taught developer</em><span class="caret" aria-hidden="true"></span><br>building small, useful things, one project at a time.</p>
         <div class="meta">
           <div><span class="label">Status</span><span class="status">Building in public</span></div>
-          <div><span class="label">Latest</span><span><a href="https://github.com/jogitim8-afk/classroom-skill">Classroom â†—</a></span></div>
-          <div><span class="label">Stack</span><span>HTML Â· CSS Â· JS Â· C Â· C#</span></div>
+          <div><span class="label">Latest</span><span><a href="https://jogitim8-afk.github.io/classroom-skill/examples/boyles-law/">Classroom demo ↗</a></span></div>
+          <div><span class="label">Stack</span><span>HTML · CSS · JS · C · C#</span></div>
         </div>
       </div>
     </section>
 
     <section class="block about" id="about">
       <div class="wrap split reveal">
-        <span class="label">01 â€” About</span>
+        <span class="label">01 — About</span>
         <div>
           <h2>I learn by building things I'll actually use.</h2>
           <p>Study tools, dashboards and experiments that run on hardware nobody expects. Each project is a little bigger than the last, and each one ships.</p>
@@ -144,14 +144,14 @@
 
     <section class="block" id="work">
       <div class="wrap split reveal">
-        <span class="label">02 â€” Selected work</span>
+        <span class="label">02 — Selected work</span>
         <ul class="projects">
           <li>
             <a class="row" href="https://github.com/jogitim8-afk/landing-page">
               <span class="label muted">01</span>
               <div><h3>This website</h3><p class="muted">Interactive particle field, scroll animations, zero dependencies.</p></div>
               <span class="label muted">Web</span>
-              <span class="arrow" aria-hidden="true">â†’</span>
+              <span class="arrow" aria-hidden="true">→</span>
             </a>
           </li>
           <li>
@@ -159,7 +159,7 @@
               <span class="label muted">02</span>
               <div><h3>PSPDash</h3><p class="muted">An old PSP turned into a desk dashboard. Custom USB driver in C on the handheld, a C# app on the PC streaming clock, music, weather and to-dos.</p></div>
               <span class="label muted">C / C#</span>
-              <span class="arrow" aria-hidden="true">â†’</span>
+              <span class="arrow" aria-hidden="true">→</span>
             </a>
           </li>
           <li>
@@ -167,7 +167,7 @@
               <span class="label muted">03</span>
               <div><h3>Study timer</h3><p class="muted">Focus timer with study presets, auto break timer, task list and 6 themes that flip light to dark on breaks.</p></div>
               <span class="label muted">Web</span>
-              <span class="arrow" aria-hidden="true">â†’</span>
+              <span class="arrow" aria-hidden="true">→</span>
             </a>
           </li>
           <li>
@@ -175,7 +175,7 @@
               <span class="label muted">04</span>
               <div><h3>Classroom</h3><p class="muted">A Claude skill that turns any topic into a live class: narrated slides, AI classmates, a whiteboard, simulations and self-marking quizzes. No API key.</p></div>
               <span class="label muted">AI / JS</span>
-              <span class="arrow" aria-hidden="true">â†’</span>
+              <span class="arrow" aria-hidden="true">→</span>
             </a>
           </li>
         </ul>
@@ -184,10 +184,10 @@
 
     <section class="block contact" id="contact">
       <div class="wrap split reveal">
-        <span class="label">03 â€” Contact</span>
+        <span class="label">03 — Contact</span>
         <div>
           <h2>Let's build something.</h2>
-          <a class="big-link" href="https://github.com/jogitim8-afk">github.com/jogitim8-afk â†—</a>
+          <a class="big-link" href="https://github.com/jogitim8-afk">github.com/jogitim8-afk ↗</a>
         </div>
       </div>
     </section>
@@ -195,7 +195,7 @@
 
   <footer>
     <div class="wrap label">
-      <span>Â© 2026 Timur</span>
+      <span>© 2026 Timur</span>
       <a href="https://github.com/jogitim8-afk/landing-page">Source</a>
     </div>
   </footer>
@@ -232,7 +232,7 @@
         d.x = (d.x + d.vx + w) % w; d.y = (d.y + d.vy + h) % h;
       }
       ctx.lineWidth = .6;
-      // ponytail: O(nÂ²) pair check, fine for â‰¤100 dots; use a grid if you raise the count a lot
+      // ponytail: O(n²) pair check, fine for ≤100 dots; use a grid if you raise the count a lot
       for (let i = 0; i < dots.length; i++) {
         const a = dots[i];
         for (let j = i + 1; j < dots.length; j++) {
